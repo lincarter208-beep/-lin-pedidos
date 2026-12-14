@@ -2,5 +2,6 @@
 {
   "name": "lin-pedidos",
   "main": "worker.js",
-  "compatibility_date": "2026-12-14"
+  "compatibility_date": "2026-12-14",
+  "keep_vars": true
 }
