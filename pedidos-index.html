@@ -3,252 +3,454 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080a10">
 <title>L!N PEDIDOS</title>
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- min-height:100vh;
- background:#080a10;
- color:white;
- font-family:Arial,sans-serif;
- display:flex;
- flex-direction:column;
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
-header{
- height:65px;
- display:flex;
- align-items:center;
- justify-content:center;
- border-bottom:1px solid #202634;
- font-size:22px;
- font-weight:bold;
- letter-spacing:1px;
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px 16px;
+  background: #080a10;
+  color: #fff;
+  font-family: Arial, sans-serif;
 }
-header span{color:#ed2638}
-main{
- width:100%;
- max-width:480px;
- margin:auto;
- padding:28px 20px;
+
+.container {
+  max-width: 440px;
+  margin: auto;
 }
-h1{font-size:27px;margin-bottom:8px}
-.subtitle{color:#929baa;font-size:14px;line-height:1.5}
-.panel{
- background:#111722;
- border:1px solid #202a39;
- border-radius:16px;
- padding:20px;
- margin-top:25px;
+
+header {
+  text-align: center;
+  padding: 25px 0;
 }
-label{
- display:block;
- font-size:14px;
- font-weight:bold;
- margin-bottom:12px;
+
+.logo {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 1px;
 }
-input{
- width:100%;
- padding:16px;
- background:#080d16;
- border:1px solid #303b4c;
- border-radius:10px;
- color:white;
- font-size:16px;
- outline:none;
+
+.logo span {
+  color: #ed2638;
 }
-input:focus{border-color:#ed2638}
-.options{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
- margin:20px 0;
+
+.subtitle {
+  color: #9299a8;
+  font-size: 14px;
+  margin-top: 9px;
 }
-.option{
- background:#1a2432;
- border:1px solid #303b4c;
- color:white;
- border-radius:10px;
- padding:15px 8px;
- font-size:15px;
- cursor:pointer;
+
+.panel {
+  background: #111722;
+  border: 1px solid #202a39;
+  border-radius: 18px;
+  padding: 20px;
 }
-.option.active{
- background:#35151e;
- border:1px solid #ed2638;
- color:#ff5364;
+
+.section {
+  margin-bottom: 23px;
 }
-button.submit{
- width:100%;
- padding:16px;
- background:#ed2638;
- border:0;
- color:white;
- border-radius:10px;
- font-size:15px;
- font-weight:bold;
- cursor:pointer;
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 10px;
 }
-button:disabled{opacity:.55;cursor:wait}
-#status{
- display:none;
- margin-top:18px;
- padding:13px;
- border-radius:10px;
- font-size:14px;
- line-height:1.5;
+
+input[type="text"] {
+  width: 100%;
+  padding: 15px;
+  background: #080a10;
+  color: white;
+  border: 1px solid #303b4c;
+  border-radius: 10px;
+  outline: none;
+  font-size: 16px;
 }
-.success{display:block!important;background:#123325;color:#83e6ac}
-.error{display:block!important;background:#35151e;color:#ff8995}
-footer{
- text-align:center;
- color:#667080;
- font-size:12px;
- padding:20px;
+
+input[type="text"]:focus {
+  border-color: #ed2638;
+}
+
+.types {
+  display: flex;
+  gap: 10px;
+}
+
+.type-btn {
+  flex: 1;
+  padding: 14px 8px;
+  border: 1px solid #303b4c;
+  border-radius: 10px;
+  background: #080a10;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.type-btn.active {
+  background: #ed2638;
+  border-color: #ed2638;
+}
+
+.upload {
+  display: block;
+  padding: 23px 12px;
+  text-align: center;
+  border: 2px dashed #ed2638;
+  border-radius: 12px;
+  background: #080a10;
+  cursor: pointer;
+}
+
+.upload-icon {
+  font-size: 34px;
+  margin-bottom: 9px;
+}
+
+.upload strong {
+  display: block;
+}
+
+.upload small {
+  display: block;
+  margin-top: 8px;
+  color: #9299a8;
+}
+
+#imagen {
+  display: none;
+}
+
+.preview {
+  display: none;
+  margin-top: 13px;
+}
+
+.preview img {
+  width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  background: #080a10;
+  border-radius: 10px;
+}
+
+.remove {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: #303b4c;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.submit {
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  border-radius: 11px;
+  background: #ed2638;
+  color: white;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.submit:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.status {
+  display: none;
+  margin-top: 16px;
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.success {
+  display: block;
+  background: #123322;
+  color: #a7f3c1;
+}
+
+.error {
+  display: block;
+  background: #431b22;
+  color: #ffc4ca;
+}
+
+.note {
+  margin-top: 20px;
+  color: #9299a8;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.7;
 }
 </style>
 </head>
 
 <body>
 
-<header>L!N <span> PEDIDOS</span></header>
+<div class="container">
 
-<main>
-<h1>Solicita tu contenido</h1>
-<p class="subtitle">
-¿No encuentras la película o serie que buscas?
-Envíanos una solicitud y la revisaremos.
-</p>
+<header>
+  <div class="logo">L!N <span>PEDIDOS</span></div>
+  <div class="subtitle">
+    Solicita tu contenido favorito
+  </div>
+</header>
 
-<div class="panel">
+<main class="panel">
 
-<label for="titulo">Nombre de la película o serie</label>
+<form id="pedidoForm">
 
-<input
- id="titulo"
- type="text"
- maxlength="120"
- placeholder="Ejemplo: Spider-Man"
- autocomplete="off"
->
+  <div class="section">
+    <label for="titulo">
+      ¿Qué contenido deseas solicitar?
+    </label>
 
-<label style="margin-top:22px">Tipo de contenido</label>
+    <input
+      type="text"
+      id="titulo"
+      maxlength="120"
+      placeholder="Escribe el título..."
+      required
+    >
+  </div>
 
-<div class="options">
-<button class="option active" type="button" data-type="pelicula">
-🎬 Película
-</button>
-<button class="option" type="button" data-type="serie">
-📺 Serie
-</button>
-</div>
+  <div class="section">
+    <label>Tipo de contenido</label>
 
-<button class="submit" id="enviar">
-ENVIAR SOLICITUD
-</button>
+    <div class="types">
+      <button
+        type="button"
+        class="type-btn active"
+        data-type="pelicula"
+      >
+        🎬 Película
+      </button>
 
-<div id="status" role="status" aria-live="polite"></div>
+      <button
+        type="button"
+        class="type-btn"
+        data-type="serie"
+      >
+        📺 Serie
+      </button>
+    </div>
+  </div>
 
-</div>
+  <div class="section">
 
-<p class="subtitle" style="text-align:center;margin-top:22px">
-Sin registro · Sin contraseña · Sin datos personales en el pedido
-</p>
+    <label>Imagen de referencia (opcional)</label>
+
+    <label class="upload" for="imagen">
+      <div class="upload-icon">🖼️</div>
+      <strong>Elegir una imagen</strong>
+      <small>JPG, PNG o WEBP · Máximo 8 MB</small>
+    </label>
+
+    <input
+      type="file"
+      id="imagen"
+      accept="image/jpeg,image/png,image/webp"
+    >
+
+    <div class="preview" id="preview">
+      <img id="previewImg" alt="Vista previa">
+
+      <button
+        type="button"
+        class="remove"
+        id="removeImage"
+      >
+        Quitar imagen
+      </button>
+    </div>
+
+  </div>
+
+  <button
+    type="submit"
+    class="submit"
+    id="sendBtn"
+  >
+    ENVIAR SOLICITUD
+  </button>
+
+  <div class="status" id="status"></div>
+
+</form>
+
 </main>
 
-<footer>
-L!N PEDIDOS © 2026
-</footer>
+<div class="note">
+  Tu solicitud será revisada.<br>
+  Podría estar disponible en un plazo de
+  24 a 36 horas, o antes si es posible.
+</div>
+
+</div>
 
 <script>
-const API = "https://lin-pedidos.lincarter208.workers.dev/";
+const API_URL =
+  "https://lin-pedidos.lincarter208.workers.dev/";
 
-let tipo = "pelicula";
-let enviando = false;
+let tipoSeleccionado = "pelicula";
+let previewURL = null;
 
+const form = document.getElementById("pedidoForm");
 const titulo = document.getElementById("titulo");
-const enviar = document.getElementById("enviar");
+const imagen = document.getElementById("imagen");
+const preview = document.getElementById("preview");
+const previewImg = document.getElementById("previewImg");
+const sendBtn = document.getElementById("sendBtn");
 const statusBox = document.getElementById("status");
 
-document.querySelectorAll(".option").forEach(btn=>{
- btn.addEventListener("click",()=>{
-  tipo = btn.dataset.type;
+document.querySelectorAll(".type-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".type-btn").forEach(b => {
+      b.classList.remove("active");
+    });
 
-  document.querySelectorAll(".option").forEach(b=>{
-   b.classList.toggle("active",b===btn);
+    btn.classList.add("active");
+    tipoSeleccionado = btn.dataset.type;
   });
- });
 });
 
-enviar.addEventListener("click",async()=>{
+imagen.addEventListener("change", () => {
+  const file = imagen.files[0];
 
- if(enviando)return;
-
- const nombre = titulo.value.trim();
-
- if(nombre.length < 2){
-  mostrar("Escribe un título válido.","error");
-  return;
- }
-
- enviando = true;
- enviar.disabled = true;
- enviar.textContent = "ENVIANDO...";
-
- statusBox.className = "";
- statusBox.style.display = "none";
-
- try{
-
-  const response = await fetch(API,{
-   method:"POST",
-   headers:{
-    "Content-Type":"application/json"
-   },
-   body:JSON.stringify({
-    tipo:tipo,
-    titulo:nombre
-   })
-  });
-
-  const result = await response.json();
-
-  if(!response.ok || !result.success){
-   throw new Error(result.error || "No se pudo enviar.");
+  if (!file) {
+    limpiarImagen();
+    return;
   }
 
-  mostrar(
-   "✓ ¡Solicitud enviada correctamente! Gracias por tu pedido.",
-   "success"
-  );
+  const formatos = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
 
-  titulo.value = "";
+  if (!formatos.includes(file.type)) {
+    alert("Selecciona una imagen JPG, PNG o WEBP.");
+    limpiarImagen();
+    return;
+  }
 
- }catch(error){
+  if (file.size > 8 * 1024 * 1024) {
+    alert("La imagen no puede superar los 8 MB.");
+    limpiarImagen();
+    return;
+  }
 
-  mostrar(
-   "No se pudo enviar la solicitud. Inténtalo nuevamente.",
-   "error"
-  );
+  if (previewURL) {
+    URL.revokeObjectURL(previewURL);
+  }
 
- }finally{
-
-  enviando = false;
-  enviar.disabled = false;
-  enviar.textContent = "ENVIAR SOLICITUD";
-
- }
-
+  previewURL = URL.createObjectURL(file);
+  previewImg.src = previewURL;
+  preview.style.display = "block";
 });
 
-function mostrar(mensaje,clase){
- statusBox.textContent = mensaje;
- statusBox.className = clase;
- statusBox.style.display = "block";
+function limpiarImagen() {
+  imagen.value = "";
+  previewImg.src = "";
+  preview.style.display = "none";
+
+  if (previewURL) {
+    URL.revokeObjectURL(previewURL);
+    previewURL = null;
+  }
 }
+
+document.getElementById("removeImage")
+  .addEventListener("click", limpiarImagen);
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const nombre = titulo.value.trim();
+
+  if (!nombre) {
+    alert("Escribe el título del contenido.");
+    return;
+  }
+
+  const datos = new FormData();
+
+  datos.append("titulo", nombre);
+  datos.append("tipo", tipoSeleccionado);
+
+  if (imagen.files[0]) {
+    datos.append("imagen", imagen.files[0]);
+  }
+
+  sendBtn.disabled = true;
+  sendBtn.textContent = "ENVIANDO...";
+
+  statusBox.style.display = "none";
+  statusBox.className = "status";
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      body: datos
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.error || "No se pudo enviar el pedido."
+      );
+    }
+
+    statusBox.className = "status success";
+    statusBox.textContent =
+      "✅ ¡Tu solicitud fue enviada correctamente! " +
+      "Será revisada y podría estar disponible en un plazo " +
+      "de 24 a 36 horas, o antes si es posible.";
+
+    statusBox.style.display = "block";
+
+    form.reset();
+    tipoSeleccionado = "pelicula";
+
+    document.querySelectorAll(".type-btn").forEach(btn => {
+      btn.classList.toggle(
+        "active",
+        btn.dataset.type === "pelicula"
+      );
+    });
+
+    limpiarImagen();
+
+  } catch (error) {
+    statusBox.className = "status error";
+    statusBox.textContent =
+      "❌ " + error.message;
+
+    statusBox.style.display = "block";
+
+  } finally {
+    sendBtn.disabled = false;
+    sendBtn.textContent = "ENVIAR SOLICITUD";
+  }
+});
 </script>
 
 </body>
