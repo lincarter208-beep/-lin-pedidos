@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080a10">
+<title>L!N PEDIDOS</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ background:#080a10;
+ color:white;
+ font-family:Arial,sans-serif;
+ display:flex;
+ flex-direction:column;
+}
+header{
+ height:65px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border-bottom:1px solid #202634;
+ font-size:22px;
+ font-weight:bold;
+ letter-spacing:1px;
+}
+header span{color:#ed2638}
+main{
+ width:100%;
+ max-width:480px;
+ margin:auto;
+ padding:28px 20px;
+}
+h1{font-size:27px;margin-bottom:8px}
+.subtitle{color:#929baa;font-size:14px;line-height:1.5}
+.panel{
+ background:#111722;
+ border:1px solid #202a39;
+ border-radius:16px;
+ padding:20px;
+ margin-top:25px;
+}
+label{
+ display:block;
+ font-size:14px;
+ font-weight:bold;
+ margin-bottom:12px;
+}
+input{
+ width:100%;
+ padding:16px;
+ background:#080d16;
+ border:1px solid #303b4c;
+ border-radius:10px;
+ color:white;
+ font-size:16px;
+ outline:none;
+}
+input:focus{border-color:#ed2638}
+.options{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+ margin:20px 0;
+}
+.option{
+ background:#1a2432;
+ border:1px solid #303b4c;
+ color:white;
+ border-radius:10px;
+ padding:15px 8px;
+ font-size:15px;
+ cursor:pointer;
+}
+.option.active{
+ background:#35151e;
+ border:1px solid #ed2638;
+ color:#ff5364;
+}
+button.submit{
+ width:100%;
+ padding:16px;
+ background:#ed2638;
+ border:0;
+ color:white;
+ border-radius:10px;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:disabled{opacity:.55;cursor:wait}
+#status{
+ display:none;
+ margin-top:18px;
+ padding:13px;
+ border-radius:10px;
+ font-size:14px;
+ line-height:1.5;
+}
+.success{display:block!important;background:#123325;color:#83e6ac}
+.error{display:block!important;background:#35151e;color:#ff8995}
+footer{
+ text-align:center;
+ color:#667080;
+ font-size:12px;
+ padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>L!N <span> PEDIDOS</span></header>
+
+<main>
+<h1>Solicita tu contenido</h1>
+<p class="subtitle">
+¿No encuentras la película o serie que buscas?
+Envíanos una solicitud y la revisaremos.
+</p>
+
+<div class="panel">
+
+<label for="titulo">Nombre de la película o serie</label>
+
+<input
+ id="titulo"
+ type="text"
+ maxlength="120"
+ placeholder="Ejemplo: Spider-Man"
+ autocomplete="off"
+>
+
+<label style="margin-top:22px">Tipo de contenido</label>
+
+<div class="options">
+<button class="option active" type="button" data-type="pelicula">
+🎬 Película
+</button>
+<button class="option" type="button" data-type="serie">
+📺 Serie
+</button>
+</div>
+
+<button class="submit" id="enviar">
+ENVIAR SOLICITUD
+</button>
+
+<div id="status" role="status" aria-live="polite"></div>
+
+</div>
+
+<p class="subtitle" style="text-align:center;margin-top:22px">
+Sin registro · Sin contraseña · Sin datos personales en el pedido
+</p>
+</main>
+
+<footer>
+L!N PEDIDOS © 2026
+</footer>
+
+<script>
+const API = "https://lin-pedidos.lincarter208.workers.dev/";
+
+let tipo = "pelicula";
+let enviando = false;
+
+const titulo = document.getElementById("titulo");
+const enviar = document.getElementById("enviar");
+const statusBox = document.getElementById("status");
+
+document.querySelectorAll(".option").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  tipo = btn.dataset.type;
+
+  document.querySelectorAll(".option").forEach(b=>{
+   b.classList.toggle("active",b===btn);
+  });
+ });
+});
+
+enviar.addEventListener("click",async()=>{
+
+ if(enviando)return;
+
+ const nombre = titulo.value.trim();
+
+ if(nombre.length < 2){
+  mostrar("Escribe un título válido.","error");
+  return;
+ }
+
+ enviando = true;
+ enviar.disabled = true;
+ enviar.textContent = "ENVIANDO...";
+
+ statusBox.className = "";
+ statusBox.style.display = "none";
+
+ try{
+
+  const response = await fetch(API,{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json"
+   },
+   body:JSON.stringify({
+    tipo:tipo,
+    titulo:nombre
+   })
+  });
+
+  const result = await response.json();
+
+  if(!response.ok || !result.success){
+   throw new Error(result.error || "No se pudo enviar.");
+  }
+
+  mostrar(
+   "✓ ¡Solicitud enviada correctamente! Gracias por tu pedido.",
+   "success"
+  );
+
+  titulo.value = "";
+
+ }catch(error){
+
+  mostrar(
+   "No se pudo enviar la solicitud. Inténtalo nuevamente.",
+   "error"
+  );
+
+ }finally{
+
+  enviando = false;
+  enviar.disabled = false;
+  enviar.textContent = "ENVIAR SOLICITUD";
+
+ }
+
+});
+
+function mostrar(mensaje,clase){
+ statusBox.textContent = mensaje;
+ statusBox.className = clase;
+ statusBox.style.display = "block";
+}
+</script>
+
+</body>
+</html>
